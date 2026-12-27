@@ -1,0 +1,16 @@
+[Unit]
+Description=Start the fixed Quest receiver on an authenticated manager request
+
+[Service]
+Type=oneshot
+User=root
+ExecCondition=/usr/bin/test ! -e /var/lib/quest-g01/maintenance
+ExecCondition=/usr/bin/test ! -e /run/quest-g01/recovery-inhibit
+ExecCondition=/usr/bin/test ! -e /data/agi/quest-service/recording-active.json
+ExecCondition=/usr/bin/systemctl is-enabled --quiet quest-g01.service
+ExecCondition=/usr/bin/systemctl is-active --quiet genie_app.service
+ExecStart=/usr/bin/systemctl --no-block start quest-g01.service
+StandardInput=socket
+StandardOutput=journal
+StandardError=journal
+NoNewPrivileges=yes

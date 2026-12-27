@@ -1,0 +1,12 @@
+[Unit]
+Description=Quest G01 authenticated connection manager socket
+
+[Socket]
+ListenStream=0.0.0.0:18767
+Accept=no
+Service=quest-g01-manager.service
+FileDescriptorName=quest-manager
+NoDelay=true
+
+[Install]
+WantedBy=sockets.target

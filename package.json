@@ -1,0 +1,13 @@
+{
+  "name": "quest-g01-teleop",
+  "private": true,
+  "license": "MIT",
+  "devDependencies": {
+    "playwright": "1.65.2"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "node tests/ui_spatial_test.mjs",
+    "test:browser": "node tests/ui_browser_check.cjs"
+  }
+}

@@ -1,0 +1,26 @@
+[Unit]
+Description=Quest G01 teleoperation receiver
+Wants=network-online.target
+After=network-online.target genie_app.service
+Requires=genie_app.service
+PartOf=genie_app.service
+RequiresMountsFor=/opt/quest-g01/current /data/agi/quest-service
+ConditionPathExists=!/var/lib/quest-g01/maintenance
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=root
+EnvironmentFile=/etc/default/quest-g01
+ExecStart=/bin/bash /opt/quest-g01/current/deploy/start-quest.sh
+Restart=always
+RestartSec=3
+KillMode=control-group
+TimeoutStopSec=12
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=quest-g01
+UMask=0022
+
+[Install]
+WantedBy=multi-user.target

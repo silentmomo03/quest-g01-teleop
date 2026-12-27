@@ -1,0 +1,8 @@
+# Local tests, input replay, and plotting. Do not install on top of a ROS environment.
+-r requirements.txt
+-r deploy/requirements-motion.txt
+numpy>=1.23
+scipy>=1.9
+PyYAML>=6
+h5py>=3.8
+matplotlib>=3.7

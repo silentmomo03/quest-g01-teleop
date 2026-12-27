@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.questg1.connectioncheck">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="32" />
+    <application android:label="Quest connection verification" />
+    <instrumentation android:name="local.questg1.check.ConnectionInstrumentation"
+        android:targetPackage="local.questg1.observe" android:functionalTest="true" />
+</manifest>

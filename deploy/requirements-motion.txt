@@ -1,0 +1,3 @@
+# Install into the Python environment running quest_vr_control.py before enabling.
+# numpy/scipy are already supplied by the vendor runtime; do not upgrade them here.
+ruckig==0.19.4

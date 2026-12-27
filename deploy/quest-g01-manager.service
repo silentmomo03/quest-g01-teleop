@@ -1,0 +1,24 @@
+[Unit]
+Description=Quest G01 authenticated connection manager
+Requires=quest-g01-manager.socket quest-g01-start.socket
+After=quest-g01-manager.socket quest-g01-start.socket
+RequiresMountsFor=/opt/quest-g01/current /data/agi/quest-service
+
+[Service]
+Type=simple
+User=quest-g01-manager
+Group=quest-g01-manager
+EnvironmentFile=/etc/default/quest-g01
+Environment=PYTHONPATH=/opt/quest-g01/python-deps
+ExecStart=/usr/bin/python3 -B /opt/quest-g01/current/quest_connection_manager.py --robot-host ${QUEST_ROBOT_HOST}
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+UMask=0077
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=quest-g01-manager

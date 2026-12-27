@@ -1,0 +1,9 @@
+/data/agi/quest-service/logs/vr-control.log {
+    daily
+    maxsize 10M
+    rotate 5
+    missingok
+    notifempty
+    copytruncate
+    compress
+}
